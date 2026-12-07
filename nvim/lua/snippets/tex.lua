@@ -120,6 +120,7 @@ return {
   ps_im({ trig = ",," }, "\\,"),
   ps_im({ trig = "angle" }, "\\angle"),
   ps_im({ trig = "degs" }, "^{\\circ}"),
+  ps_im({ trig = "Oo" }, "\\circ"),
   ps_im({ trig = ":-1" }, " ^{-1}"),
   ps_im({ trig = "ddd" }, "\\frac{\\dd ${1:y}}{\\dd ${2:x}}$0"),
   ps_im({ trig = "dd2" }, "\\frac{\\dd ^2 ${1:y}}{\\dd ${2:x} ^2}$0"),

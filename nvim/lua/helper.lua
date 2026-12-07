@@ -29,7 +29,11 @@ local function format_hunks()
       -- nvim_buf_get_lines uses zero-based indexing -> subtract from last
       local last_hunk_line = vim.api.nvim_buf_get_lines(0, last - 2, last - 1, true)[1]
       local range = { start = { start, 0 }, ["end"] = { last - 1, last_hunk_line:len() } }
-      conform.format({ range = range, timeout_ms = 500, lsp_fallback = true }, function()
+      conform.format({
+        range = range,
+        timeout_ms = vim.bo.filetype ~= "tex" and 500 or nil,
+        lsp_format = "fallback",
+      }, function()
         vim.defer_fn(function()
           format_range()
         end, 1)

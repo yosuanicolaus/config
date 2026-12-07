@@ -4,7 +4,7 @@
 ---@type ChadrcConfig
 local M = {
   base46 = {
-    theme = "decay",
+    theme = "chadracula",
     transparency = false,
   },
 }

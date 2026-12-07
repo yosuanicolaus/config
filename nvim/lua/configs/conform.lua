@@ -28,7 +28,7 @@ local options = {
     -- gdscript = { "gdformat" }, -- [240609] cmd to format using gdtoolkit
     -- css = { "prettier" },
     -- html = { "prettier" },
-    tex = { "latexindent" },
+    tex = { "latexindent", timeout_ms = 3000 },
     python = { "ruff_fix", "ruff_organize_imports", "ruff_format", lsp_format = "first" },
   },
 
@@ -74,9 +74,10 @@ local options = {
       require("helper").format_hunks()
       -- elseif final_setting == "enable" then
     else
-      require("conform").format {
-        timeout_ms = 500,
-        lsp_fallback = true,
+      return {
+        bufnr = bufnr,
+        timeout_ms = vim.bo[bufnr].filetype ~= "tex" and 500 or nil,
+        lsp_format = "fallback",
       }
     end
     -- vim.notify("all settings is: " .. final_setting .. " and " .. buffer_setting .." and " ..  global_setting .. " and " .. default_setting)
