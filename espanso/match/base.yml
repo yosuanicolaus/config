@@ -186,6 +186,10 @@ matches:
     replace: "▶️"
   - trigger: ":xx"
     replace: "❌"
+  - trigger: ":app"
+    replace: "🍎"
+  - trigger: ":hac"
+    replace: "🐣"
   - trigger: ":!"
     replace: "（！）"
 
